@@ -1,0 +1,15 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists questions
+;
+create table questions
+(
+	question_id	integer not null auto_increment,
+	question	text not null
+, key question_key (question_id)
+)
+;
+
+

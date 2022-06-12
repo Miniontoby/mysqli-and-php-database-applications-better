@@ -1,0 +1,14 @@
+
+mysql -u nobody <<EOF
+use discussion;
+
+drop table if exists discussion_admin
+;
+create table discussion_admin
+(
+	username	varchar(50) not null,
+	password	varchar(255) not null
+)
+;
+EOF
+

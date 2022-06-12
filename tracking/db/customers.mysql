@@ -1,0 +1,12 @@
+drop table if exists customers
+;
+create table customers
+(
+	customer_id	integer not null auto_increment,
+	firstname	varchar(40),
+	lastname	varchar(40),
+	email		varchar(255)
+, primary key customer_key (customer_id)
+)
+;
+

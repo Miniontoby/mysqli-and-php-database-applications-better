@@ -1,0 +1,18 @@
+mysql -u nobody <<EOF
+use discussion;
+
+drop table if exists topics;
+
+create table topics (
+	topic_id integer default 0 not null auto_increment,
+	parent_id integer default 0,
+	root_id integer default 0,
+	name varchar(255),
+	description text,
+	create_dt timestamp(14),
+	modify_dt timestamp(14),
+	author varchar(255),
+	author_host varchar(255)
+, primary key topics_key (topic_id)
+);
+EOF

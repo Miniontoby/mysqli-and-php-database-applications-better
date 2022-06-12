@@ -1,0 +1,294 @@
+# MySQL dump 6.8
+#
+# Host: localhost    Database: tracking
+#--------------------------------------------------------
+# Server version	3.22.30
+
+#
+# Table structure for table 'calls'
+#
+CREATE TABLE calls (
+	username varchar(20) DEFAULT '' NOT NULL,
+	problem_id int(11),
+	entry_dt datetime,
+	PRIMARY KEY (username)
+);
+
+#
+# Dumping data for table 'calls'
+#
+
+INSERT INTO calls VALUES ('fred',1,'2000-11-05 05:13:41');
+INSERT INTO calls VALUES ('jay',2,'2000-09-11 14:34:20');
+
+#
+# Table structure for table 'customers'
+#
+CREATE TABLE customers (
+  customer_id int(11) NOT NULL auto_increment,
+  firstname varchar(40),
+  lastname varchar(40),
+  address varchar(40),
+  address2 varchar(40),
+  city varchar(20),
+  state char(2),
+  zip varchar(5),
+  zip4 varchar(5),
+  email varchar(255),
+  day_area char(3),
+  day_prefix char(3),
+  day_suffix varchar(4),
+  day_ext varchar(5),
+  day_start varchar(8),
+  day_end varchar(8),
+  eve_area char(3),
+  eve_prefix char(3),
+  eve_suffix varchar(4),
+  eve_ext varchar(5),
+  eve_start varchar(8),
+  eve_end varchar(8),
+  PRIMARY KEY (customer_id)
+);
+
+#
+# Dumping data for table 'customers'
+#
+
+INSERT INTO customers VALUES (1,'Brad','Bulger','1888 Mockingbird Lane','','Kokomo','IL','93939','','brad@madfish.com','415','555','1212','','6 pm','10:00 PM','','','','','','');
+INSERT INTO customers VALUES (2,'jjj','jjj','kdkdk','','','','','','jgreen_1@yahoo.com','','','','','','','','','','','','');
+INSERT INTO customers VALUES (3,'bill','bob','kdkdie','slseisei','jfieajefiej','CA','91277','','bill@bob.com','777','555','1212','','9:00 AM','5:00 PM','888','555','7777','','5:00 PM','8:00 PM');
+INSERT INTO customers VALUES (4,'jay','greenspan','kddk','kddke','k','ca','98887','','jay@trans-city.com','415','555','1212','','9:00 AM','5:00 PM','555','555','5555','','5:00 PM','8:00 PM');
+INSERT INTO customers VALUES (5,'','','','','','','','','bla@bla.bla','','','','','','','','','','','','');
+INSERT INTO customers VALUES (6,'Brad','Bulger','','','','','','','foo@madfish.com','','','','','','','','','','','','');
+INSERT INTO customers VALUES (7,'Brad','Bulger','10101','','','','','','boo@madfish.com','','','','','','','','','','','','');
+
+#
+# Table structure for table 'entry_types'
+#
+CREATE TABLE entry_types (
+  entry_type_id tinyint(4) NOT NULL auto_increment,
+  entry_type varchar(10) DEFAULT '' NOT NULL,
+  PRIMARY KEY (entry_type_id)
+);
+
+#
+# Dumping data for table 'entry_types'
+#
+
+INSERT INTO entry_types VALUES (1,'private');
+INSERT INTO entry_types VALUES (2,'public');
+
+#
+# Table structure for table 'history'
+#
+CREATE TABLE history (
+  entry_id int(11) NOT NULL auto_increment,
+  problem_id int(11) NOT NULL,
+  entry_type_id tinyint(4) NOT NULL,
+  entered_by varchar(20),
+  source_id tinyint(4) NOT NULL,
+  entry_dt timestamp,
+  notes text,
+  PRIMARY KEY (entry_id),
+  KEY history_problem_id (problem_id)
+);
+
+#
+# Dumping data for table 'history'
+#
+
+INSERT INTO history VALUES (1,1,2,'customer',6,20000715230135,'Status set to Opened by customer');
+INSERT INTO history VALUES (2,1,2,'fred',6,20000715230204,'Status set to In Progress by Fred Bloggs');
+INSERT INTO history VALUES (3,1,2,'fred',5,20000715230204,'Please send us a copy of your receipt.');
+INSERT INTO history VALUES (4,1,2,'customer',1,20000715230554,'I don\'t have a receipt.');
+INSERT INTO history VALUES (5,2,2,'customer',6,20000829195437,'Status set to Opened by customer');
+INSERT INTO history VALUES (6,2,2,'jay',6,20000829195514,'Status set to In Progress by Jay Greenspan');
+INSERT INTO history VALUES (7,2,1,'jay',5,20000829195514,'call made on 4-7/ Mptjo');
+INSERT INTO history VALUES (8,2,2,'jay',6,20000911143420,'Status set to Closed by Jay Greenspan');
+INSERT INTO history VALUES (9,2,1,'jay',5,20000911143420,'');
+INSERT INTO history VALUES (10,3,2,'customer',6,20000923101731,'Status set to Opened by customer');
+INSERT INTO history VALUES (11,3,2,'customer',1,20000923101909,'OK, got it');
+INSERT INTO history VALUES (12,4,2,'customer',6,20000923121251,'Status set to Opened by customer');
+INSERT INTO history VALUES (13,4,2,'jay',6,20000923121615,'Status set to In Progress by Jay Greenspan');
+INSERT INTO history VALUES (14,4,2,'jay',5,20000923121615,'Working on it.');
+INSERT INTO history VALUES (15,4,1,'jay',5,20000923121831,'This I want to see how it\'s going. Complainer is a jerk');
+INSERT INTO history VALUES (16,3,2,'jay',6,20000924195148,'Status set to In Progress by Jay Greenspan');
+INSERT INTO history VALUES (17,3,1,'jay',5,20000924195148,'lll');
+INSERT INTO history VALUES (18,5,2,'customer',6,20000924203541,'Status set to Opened by customer');
+INSERT INTO history VALUES (19,6,2,'customer',6,20000924203925,'Status set to Opened by customer');
+INSERT INTO history VALUES (20,7,2,'customer',6,20000924203940,'Status set to Opened by customer');
+INSERT INTO history VALUES (21,8,2,'customer',6,20000924204516,'Status set to Opened by customer');
+INSERT INTO history VALUES (22,9,2,'customer',6,20000924205712,'Status set to Opened by customer');
+INSERT INTO history VALUES (23,10,2,'customer',6,20000924205901,'Status set to Opened by customer');
+INSERT INTO history VALUES (24,11,2,'customer',6,20000924205934,'Status set to Opened by customer');
+INSERT INTO history VALUES (25,12,2,'customer',6,20000924214936,'Status set to Opened by customer');
+INSERT INTO history VALUES (26,13,2,'customer',6,20000924215008,'Status set to Opened by customer');
+INSERT INTO history VALUES (27,14,2,'customer',6,20000924215027,'Status set to Opened by customer');
+INSERT INTO history VALUES (28,15,2,'customer',6,20000924215426,'Status set to Opened by customer');
+INSERT INTO history VALUES (29,16,2,'customer',6,20000924220826,'Status set to Opened by customer');
+INSERT INTO history VALUES (30,17,2,'customer',6,20000924224548,'Status set to Opened by customer');
+INSERT INTO history VALUES (31,18,2,'customer',6,20000924224707,'Status set to Opened by customer');
+INSERT INTO history VALUES (32,19,2,'customer',6,20000924224846,'Status set to Opened by customer');
+INSERT INTO history VALUES (33,20,2,'customer',6,20000924224921,'Status set to Opened by customer');
+INSERT INTO history VALUES (34,21,2,'customer',6,20000924225112,'Status set to Opened by customer');
+INSERT INTO history VALUES (35,22,2,'customer',6,20000924225235,'Status set to Opened by customer');
+INSERT INTO history VALUES (36,23,2,'customer',6,20000925002108,'Status set to Opened by customer');
+INSERT INTO history VALUES (37,24,2,'customer',6,20000925002140,'Status set to Opened by customer');
+INSERT INTO history VALUES (38,25,2,'customer',6,20000925002210,'Status set to Opened by customer');
+INSERT INTO history VALUES (39,26,2,'customer',6,20000925002437,'Status set to Opened by customer');
+INSERT INTO history VALUES (40,27,2,'customer',6,20000925002503,'Status set to Opened by customer');
+INSERT INTO history VALUES (41,28,2,'customer',6,20000925003010,'Status set to Opened by customer');
+INSERT INTO history VALUES (42,29,2,'customer',6,20000925003456,'Status set to Opened by customer');
+INSERT INTO history VALUES (43,30,2,'customer',6,20000925003529,'Status set to Opened by customer');
+INSERT INTO history VALUES (44,31,2,'customer',6,20001027203023,'Status set to Opened by customer');
+INSERT INTO history VALUES (45,32,2,'customer',6,20001027203043,'Status set to Opened by customer');
+INSERT INTO history VALUES (46,33,2,'customer',6,20001027203207,'Status set to Opened by customer');
+INSERT INTO history VALUES (47,1,1,'fred',5,20001105022148,'bite me');
+INSERT INTO history VALUES (48,34,2,'customer',6,20001105041657,'Status set to Opened by customer');
+INSERT INTO history VALUES (49,35,2,'customer',6,20001105041714,'Status set to Opened by customer');
+INSERT INTO history VALUES (50,36,2,'customer',6,20001105044208,'Status set to Opened by customer');
+INSERT INTO history VALUES (51,37,2,'customer',6,20001105044230,'Status set to Opened by customer');
+INSERT INTO history VALUES (52,38,2,'customer',6,20001105044256,'Status set to Opened by customer');
+INSERT INTO history VALUES (53,39,2,'customer',6,20001105044539,'Status set to Opened by customer');
+INSERT INTO history VALUES (54,40,2,'customer',6,20001105050932,'Status set to Opened by customer');
+INSERT INTO history VALUES (55,34,2,'customer',1,20001105051306,'adfafd');
+INSERT INTO history VALUES (56,1,2,'customer',1,20001105051341,'sfgsfg');
+INSERT INTO history VALUES (59,5,2,'customer',1,20001105075502,'hello');
+INSERT INTO history VALUES (60,40,2,'fred',6,20001108193957,'Status set to In Progress by Fred Bloggs');
+INSERT INTO history VALUES (61,40,2,'fred',5,20001108193957,'hi');
+INSERT INTO history VALUES (62,40,2,'fred',5,20001108194450,'again');
+
+#
+# Table structure for table 'problems'
+#
+CREATE TABLE problems (
+	problem_id int(11) NOT NULL auto_increment,
+	customer_id int(11) DEFAULT '0',
+	status_id tinyint(4) NOT NULL,
+	owner varchar(20),
+	summary text,
+	problem text,
+	entered_by varchar(20),
+	source_id tinyint(4) NOT NULL,
+	entry_dt datetime,
+	modify_dt timestamp,
+	problem_code varchar(8) DEFAULT '' NOT NULL,
+	PRIMARY KEY (problem_id),
+	KEY problem_customer_id (customer_id),
+	KEY problem_code_key (problem_code)
+);
+
+#
+# Dumping data for table 'problems'
+#
+
+INSERT INTO problems VALUES (1,1,2,'fred','My shirt\'s unraveling.','I just bought this shirt not three days ago from you dinks and already it\'s coming apart!!!! wtf??????','customer',1,'2000-07-15 23:01:35',20000715230204,'');
+INSERT INTO problems VALUES (2,2,3,'jay','kkk','kkkk','customer',2,'2000-08-29 19:54:37',20000911143420,'');
+INSERT INTO problems VALUES (4,4,2,'jay','bad stuff','really bad. ','customer',1,'2000-09-23 12:12:51',20000923121615,'');
+INSERT INTO problems VALUES (6,6,1,NULL,'','','customer',1,'2000-09-24 20:39:25',20000924203925,'');
+INSERT INTO problems VALUES (7,7,1,NULL,'here&#039\;s my problem','it&#039\;s sad but true','customer',1,'2000-09-24 20:39:40',20000924203940,'');
+INSERT INTO problems VALUES (8,8,1,NULL,'','','customer',1,'2000-09-24 20:45:16',20000924204516,'');
+INSERT INTO problems VALUES (9,1,1,NULL,'testing','one 2 3','customer',1,'2000-09-24 20:57:12',20000924224526,'');
+INSERT INTO problems VALUES (10,1,1,NULL,'testing','one 2 3','customer',1,'2000-09-24 20:59:01',20000924224526,'');
+INSERT INTO problems VALUES (11,1,1,NULL,'testing','one 2 3','customer',1,'2000-09-24 20:59:34',20000924224526,'');
+INSERT INTO problems VALUES (12,1,1,NULL,'bite me','please','customer',1,'2000-09-24 21:49:36',20000924214936,'');
+INSERT INTO problems VALUES (13,1,1,NULL,'here&#039\;s my second problem','bla bla bla','customer',1,'2000-09-24 21:50:08',20000924215008,'');
+INSERT INTO problems VALUES (14,1,1,NULL,'here&#039\;s my third problem','no way jose','customer',1,'2000-09-24 21:50:27',20000924224526,'');
+INSERT INTO problems VALUES (15,1,1,NULL,'one more','bla','customer',1,'2000-09-24 21:54:26',20000924224526,'');
+INSERT INTO problems VALUES (16,1,1,NULL,'ad','adf','customer',1,'2000-09-24 22:08:26',20000924220826,'');
+INSERT INTO problems VALUES (17,1,1,NULL,'hi','hi','customer',1,'2000-09-24 22:45:48',20000924224700,'');
+INSERT INTO problems VALUES (18,1,1,NULL,'','','customer',1,'2000-09-24 22:47:07',20000924224832,'');
+INSERT INTO problems VALUES (19,1,1,NULL,'adf','adf','customer',1,'2000-09-24 22:48:46',20000924224854,'');
+INSERT INTO problems VALUES (20,1,1,NULL,'df','adfadf','customer',1,'2000-09-24 22:49:21',20000924225050,'');
+INSERT INTO problems VALUES (21,1,1,NULL,'df','adfadf','customer',1,'2000-09-24 22:51:12',20000924225228,'');
+INSERT INTO problems VALUES (22,1,1,NULL,'df','adfadf','customer',1,'2000-09-24 22:52:35',20000925002100,'');
+INSERT INTO problems VALUES (23,1,1,NULL,'df','adfadf','customer',1,'2000-09-25 00:21:08',20000925002108,'');
+INSERT INTO problems VALUES (24,1,1,NULL,'adf','adfadf','customer',1,'2000-09-25 00:21:40',20000925002140,'');
+INSERT INTO problems VALUES (25,1,1,NULL,'adf','adfadf','customer',1,'2000-09-25 00:22:10',20000925002210,'');
+INSERT INTO problems VALUES (26,1,1,NULL,'a merged one','a merged thing','customer',1,'2000-09-25 00:24:37',20000925002437,'');
+INSERT INTO problems VALUES (27,1,1,NULL,'override','voeroiuer','customer',1,'2000-09-25 00:25:03',20000925002503,'');
+INSERT INTO problems VALUES (28,1,1,NULL,'adf','adfafd','customer',1,'2000-09-25 00:30:10',20000925003010,'');
+INSERT INTO problems VALUES (29,1,1,NULL,'now my phone number&#039\;s a dup','let&#039\;s see','customer',1,'2000-09-25 00:34:56',20000925003456,'');
+INSERT INTO problems VALUES (30,1,1,NULL,'hre i am as normal','la la','customer',1,'2000-09-25 00:35:29',20000925003529,'');
+INSERT INTO problems VALUES (31,1,1,NULL,'','','customer',1,'2000-10-27 20:30:23',20001027203023,'');
+INSERT INTO problems VALUES (32,5,1,NULL,'','','customer',1,'2000-10-27 20:30:43',20001027203043,'');
+INSERT INTO problems VALUES (33,1,1,NULL,'','','customer',1,'2000-10-27 20:32:07',20001027203207,'');
+INSERT INTO problems VALUES (34,1,1,NULL,'adf','adfadfaf','customer',2,'2000-11-05 04:16:57',20001105041657,'');
+INSERT INTO problems VALUES (35,6,1,NULL,'adf','adfadfaf','customer',2,'2000-11-05 04:17:14',20001105041714,'');
+INSERT INTO problems VALUES (36,6,1,NULL,'','','customer',1,'2000-11-05 04:42:08',20001105044208,'');
+INSERT INTO problems VALUES (37,6,1,NULL,'','','customer',1,'2000-11-05 04:42:30',20001105044230,'');
+INSERT INTO problems VALUES (38,6,1,NULL,'','','customer',1,'2000-11-05 04:42:56',20001105044256,'');
+INSERT INTO problems VALUES (39,7,1,NULL,'','','customer',1,'2000-11-05 04:45:39',20001105044539,'');
+INSERT INTO problems VALUES (40,1,2,'fred','','','customer',1,'2000-11-05 05:09:32',20001108194450,'8a3f3eb7');
+
+#
+# Table structure for table 'sources'
+#
+CREATE TABLE sources (
+  source_id tinyint(4) NOT NULL auto_increment,
+  source varchar(10) DEFAULT '' NOT NULL,
+  PRIMARY KEY (source_id)
+);
+
+#
+# Dumping data for table 'sources'
+#
+
+INSERT INTO sources VALUES (1,'web');
+INSERT INTO sources VALUES (2,'email');
+INSERT INTO sources VALUES (3,'phone');
+INSERT INTO sources VALUES (4,'in-store');
+INSERT INTO sources VALUES (5,'staff');
+INSERT INTO sources VALUES (6,'program');
+
+#
+# Table structure for table 'staff'
+#
+CREATE TABLE staff (
+  username varchar(20) DEFAULT '' NOT NULL,
+  password varchar(255) DEFAULT '' NOT NULL,
+  staff_name varchar(50) DEFAULT '' NOT NULL,
+  active tinyint(4) DEFAULT '1',
+  PRIMARY KEY (username)
+);
+
+#
+# Dumping data for table 'staff'
+#
+
+INSERT INTO staff VALUES ('fred','0569ef75321b8fed','Fred Bloggs',1);
+INSERT INTO staff VALUES ('jay','7b4e9c6e28843bff','Jay Greenspan',1);
+INSERT INTO staff VALUES ('brad','1aee2ad965d89475','brad',1);
+INSERT INTO staff VALUES ('reader',password('reader'),'Gentle Reader',1);
+#
+# Table structure for table 'status'
+#
+CREATE TABLE status (
+  status_id tinyint(4) NOT NULL auto_increment,
+  status varchar(20) DEFAULT '' NOT NULL,
+  PRIMARY KEY (status_id)
+);
+
+#
+# Dumping data for table 'status'
+#
+
+INSERT INTO status VALUES (1,'Opened');
+INSERT INTO status VALUES (2,'In Progress');
+INSERT INTO status VALUES (3,'Closed');
+INSERT INTO status VALUES (4,'Re-opened');
+
+#
+# Table structure for table 'tracking_admin'
+#
+CREATE TABLE tracking_admin (
+  username varchar(50) DEFAULT '' NOT NULL,
+  password varchar(255) DEFAULT '' NOT NULL
+);
+
+#
+# Dumping data for table 'tracking_admin'
+#
+
+INSERT INTO tracking_admin VALUES ('jay','7b4e9c6e28843bff');
+INSERT INTO tracking_admin VALUES ('reader',password('reader'));

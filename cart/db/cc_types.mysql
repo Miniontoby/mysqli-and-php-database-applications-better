@@ -1,0 +1,17 @@
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists cc_types
+;
+create table cc_types
+(
+	cc_type_code	char(3) not null
+	, cc_type	varchar(30) not null
+)
+;
+insert into cc_types values ('mcd','Master Card');
+insert into cc_types values ('vis','Visa');
+insert into cc_types values ('amx','American Express');
+insert into cc_types values ('dsc','Discover');
+insert into cc_types values ('dnc','Diners Club');
+EOF

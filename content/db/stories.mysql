@@ -1,0 +1,20 @@
+mysql -u nobody <<EOF
+use netsloth;
+
+drop table if exists stories
+;
+create table stories
+(
+	story_id	integer not null auto_increment,
+	stage_id	integer not null,
+	publish_dt	date null,
+	headline	varchar(255) null,
+	subtitle	varchar(255) null,
+	byline_prefix	varchar(20) null,
+	summary		text null,
+	body		text null
+, primary key story_key (story_id)
+, key story_stage_key (stage_id)
+)
+;
+EOF

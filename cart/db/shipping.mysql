@@ -1,0 +1,18 @@
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists shipping
+;
+create table shipping
+(
+	shipping_id	tinyint not null auto_increment
+	, shipping	varchar(20) not null
+	, per_order	decimal(10,2) default 0 not null
+	, per_item	decimal(10,2) default 0 not null
+, primary key shipping_key (shipping_id)
+)
+;
+insert into shipping (shipping,per_order,per_item) values ('US Mail',2.00,0.50);
+insert into shipping (shipping,per_order,per_item) values ('UPS 2nd Day',5.00,1.00);
+insert into shipping (shipping,per_order,per_item) values ('UPS Next Day',10.00,1.00);
+EOF

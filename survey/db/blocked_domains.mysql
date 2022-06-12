@@ -1,0 +1,18 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists blocked_domains
+;
+create table blocked_domains
+(
+	domain		varchar(30) not null,
+	block_by	varchar(10) not null,
+	block_dt	datetime not null,
+	release_dt	datetime null,
+	notes		text null,
+	modify_dt	timestamp
+)
+;
+
+

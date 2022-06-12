@@ -1,0 +1,12 @@
+drop table if exists staff
+;
+create table staff
+(
+	username	varchar(20) not null,
+	password	varchar(255) not null,
+	staff_name	varchar(50) not null,
+	active		tinyint default 1
+, primary key staff_key (username)
+)
+;
+

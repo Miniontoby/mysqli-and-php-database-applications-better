@@ -1,0 +1,14 @@
+drop table if exists status
+;
+create table status
+(
+	status_id	tinyint not null auto_increment,
+	status		varchar(20) not null
+, primary key status_key (status_id)
+)
+;
+
+insert into status (status) values ('Opened');
+insert into status (status) values ('In Progress');
+insert into status (status) values ('Closed');
+insert into status (status) values ('Re-opened');

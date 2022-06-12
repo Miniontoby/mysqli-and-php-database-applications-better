@@ -1,0 +1,48 @@
+# MySQL dump 6.8
+#
+# Host: localhost    Database: discussion
+#--------------------------------------------------------
+# Server version	3.22.30
+
+#
+# Table structure for table 'discussion_admin'
+#
+CREATE TABLE discussion_admin (
+  username varchar(50) DEFAULT '' NOT NULL,
+  password varchar(255) DEFAULT '' NOT NULL
+);
+
+#
+# Dumping data for table 'discussion_admin'
+#
+
+INSERT INTO discussion_admin VALUES ('jay','7b4e9c6e28843bff');
+INSERT INTO discussion_admin VALUES ('reader',password('reader'));
+
+#
+# Table structure for table 'topics'
+#
+CREATE TABLE topics (
+  topic_id int(11) NOT NULL auto_increment,
+  parent_id int(11) DEFAULT '0',
+  root_id int(11) DEFAULT '0',
+  name varchar(255),
+  description text,
+  create_dt timestamp,
+  modify_dt timestamp,
+  author varchar(255),
+  author_host varchar(255),
+  PRIMARY KEY (topic_id)
+);
+
+#
+# Dumping data for table 'topics'
+#
+
+INSERT INTO topics VALUES (1,0,1,'The First Topic','Hello and welcome to Threaded Discussions!\r\n',20000820182544,00000000000000,'Brad Bulger','216.15.61.38');
+INSERT INTO topics VALUES (2,1,1,'Re: The First Topic','Wow, it\'s so cool!',20000820182557,00000000000000,'Joe User','216.15.61.38');
+INSERT INTO topics VALUES (3,2,1,'Re: Re: The First Topic','Yes it is, isn\'t it?',20000820182608,00000000000000,'Brad Bulger','216.15.61.38');
+INSERT INTO topics VALUES (4,3,1,'Re: Re: Re: The First Topic','It is! It really is!',20000820183023,00000000000000,'Joe User','216.15.61.38');
+INSERT INTO topics VALUES (5,0,5,'The Second Topic','These are my words.',20001027193317,00000000000000,'My Name','206.221.195.168');
+INSERT INTO topics VALUES (6,5,5,'Re: The Second Topic','Hi there.',20001027201502,00000000000000,'Mr. Man','206.221.195.168');
+

@@ -1,0 +1,12 @@
+drop table if exists tracking_admin
+;
+create table tracking_admin
+(
+	username	varchar(50) not null,
+	password	varchar(255) not null
+)
+;
+
+insert into tracking_admin values ('jay',password('jay'));
+
+

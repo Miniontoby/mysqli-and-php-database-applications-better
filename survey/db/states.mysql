@@ -1,0 +1,78 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists states
+;
+create table states
+(
+	state	char(2) not null
+	, statename	varchar(30) not null
+)
+;
+
+insert into states values ('AL','Alabama');
+insert into states values ('AK','Alaska');
+insert into states values ('AS','American Samoa');
+insert into states values ('AZ','Arizona');
+insert into states values ('AR','Arkansas');
+insert into states values ('CA','California');
+insert into states values ('CO','Colorado');
+insert into states values ('CT','Connecticut');
+insert into states values ('DE','Delaware');
+insert into states values ('DC','District Of Columbia');
+insert into states values ('FM','Federated States Of Micronesia');
+insert into states values ('FL','Florida');
+insert into states values ('GA','Georgia');
+insert into states values ('GU','Guam');
+insert into states values ('HI','Hawaii');
+insert into states values ('ID','Idaho');
+insert into states values ('IL','Illinois');
+insert into states values ('IN','Indiana');
+insert into states values ('IA','Iowa');
+insert into states values ('KS','Kansas');
+insert into states values ('KY','Kentucky');
+insert into states values ('LA','Louisiana');
+insert into states values ('ME','Maine');
+insert into states values ('MH','Marshall Islands');
+insert into states values ('MD','Maryland');
+insert into states values ('MA','Massachusetts');
+insert into states values ('MI','Michigan');
+insert into states values ('MN','Minnesota');
+insert into states values ('MS','Mississippi');
+insert into states values ('MO','Missouri');
+insert into states values ('MT','Montana');
+insert into states values ('NE','Nebraska');
+insert into states values ('NV','Nevada');
+insert into states values ('NH','New Hampshire');
+insert into states values ('NJ','New Jersey');
+insert into states values ('NM','New Mexico');
+insert into states values ('NY','New York');
+insert into states values ('NC','North Carolina');
+insert into states values ('ND','North Dakota');
+insert into states values ('MP','Northern Mariana Islands');
+insert into states values ('OH','Ohio');
+insert into states values ('OK','Oklahoma');
+insert into states values ('OR','Oregon');
+insert into states values ('PW','Palau');
+insert into states values ('PA','Pennsylvania');
+insert into states values ('PR','Puerto Rico');
+insert into states values ('RI','Rhode Island');
+insert into states values ('SC','South Carolina');
+insert into states values ('SD','South Dakota');
+insert into states values ('TN','Tennessee');
+insert into states values ('TX','Texas');
+insert into states values ('UT','Utah');
+insert into states values ('VT','Vermont');
+insert into states values ('VI','Virgin Islands');
+insert into states values ('VA','Virginia');
+insert into states values ('WA','Washington');
+insert into states values ('WV','West Virginia');
+insert into states values ('WI','Wisconsin');
+insert into states values ('WY','Wyoming');
+insert into states values ('AE','Armed Forces Africa');
+insert into states values ('AA','Armed Forces Americas');
+insert into states values ('AE','Armed Forces Canada');
+insert into states values ('AE','Armed Forces Europe');
+insert into states values ('AE','Armed Forces Middle East');
+insert into states values ('AP','Armed Forces Pacific');

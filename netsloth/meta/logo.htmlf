@@ -1,0 +1,17 @@
+<table border='0' cellspacing='0' cellpadding='0'>
+	<tr>
+		<td bgcolor=blue rowspan=2>&nbsp;</td>
+		<td bgcolor=blue rowspan=2><a href="index.php"><img width=100 src="meta/netsloth.gif" border=0></a><br><br></td>
+		<td bgcolor=blue rowspan=2>&nbsp;&nbsp;&nbsp;</td>
+		<td width="100%" bgcolor=blue>
+			<b>
+				<a href="index.php" style="text-decoration: none">
+					<font face='code' size='10' color='red'>NET</font><font color=yellow>SLOTH</font>
+				</a>
+			</b>
+		</td>
+	</tr>
+	<tr>
+		<td width="100%" bgcolor=blue>&nbsp;</td>
+	</tr>
+</table>

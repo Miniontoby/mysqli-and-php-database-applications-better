@@ -1,0 +1,12 @@
+mysql -u nobody <<EOF
+use netsloth;
+
+drop table if exists content_admin
+;
+create table content_admin
+(
+	username	varchar(50) not null,
+	password	varchar(255) not null
+)
+;
+EOF

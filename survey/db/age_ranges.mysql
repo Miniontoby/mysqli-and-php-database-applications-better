@@ -1,0 +1,15 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists age_ranges
+;
+create table age_ranges
+(
+	min_age	integer not null,
+	max_age integer not null,
+	age_range varchar(10) null
+)
+;
+
+

@@ -1,0 +1,12 @@
+drop table if exists entry_types
+;
+create table entry_types
+(
+	entry_type_id	tinyint not null auto_increment,
+	entry_type	varchar(10) not null
+, primary key entry_type_key (entry_type_id)
+)
+;
+
+insert into entry_types (entry_type) values ('private');
+insert into entry_types (entry_type) values ('public');

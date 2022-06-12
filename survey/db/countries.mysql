@@ -1,0 +1,13 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists countries
+;
+create table countries
+(
+	country	varchar(30) not null
+)
+;
+
+

@@ -1,0 +1,16 @@
+
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists categories
+;
+create table categories
+(
+	category_id	integer not null auto_increment,
+	category	varchar(255) not null,
+	description	text null
+, primary key category_key (category_id)
+)
+;
+EOF
+

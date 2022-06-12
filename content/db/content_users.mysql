@@ -1,0 +1,15 @@
+mysql -p <<EOF
+use netsloth;
+
+drop table if exists content_users
+;
+create table content_users
+(
+	user_id	integer not null auto_increment,
+	username	varchar(20) not null,
+	name		varchar(50) null,
+	email		varchar(255) null
+, primary key user_key (user_id)
+)
+;
+EOF

@@ -1,0 +1,18 @@
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists winners
+;
+create table winners
+(
+	weekdate	datetime not null,
+	user_id		integer not null,
+	claim_code	char(8) not null,
+	notify_dt	datetime null,
+	claim_dt	datetime null,
+	confirm_dt	datetime null
+, primary key winners_key (weekdate)
+, unique key winners_claim (claim_code)
+)
+;
+EOF

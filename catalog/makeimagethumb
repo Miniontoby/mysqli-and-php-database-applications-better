@@ -1,0 +1,4 @@
+#!/bin/bash
+export PATH=/usr/local/bin:/usr/new/pbmplus:$PATH
+rm ./$2
+djpeg ./$1 | pnmscale -xysize $3 $3 | pnmmargin -black 1 | cjpeg > ./$2

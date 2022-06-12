@@ -1,0 +1,588 @@
+# MySQL dump 6.8
+#
+# Host: localhost    Database: survey
+#--------------------------------------------------------
+# Server version	3.22.30
+
+#
+# Table structure for table 'age_ranges'
+#
+CREATE TABLE age_ranges (
+  min_age int(11) NOT NULL,
+  max_age int(11) NOT NULL,
+  age_range varchar(10)
+);
+
+#
+# Dumping data for table 'age_ranges'
+#
+
+INSERT INTO age_ranges VALUES (1,16,'under 16');
+INSERT INTO age_ranges VALUES (17,32,'17 to 32');
+INSERT INTO age_ranges VALUES (33,48,'33 to 48');
+INSERT INTO age_ranges VALUES (49,64,'49 to 64');
+INSERT INTO age_ranges VALUES (65,1000,'65 and up');
+INSERT INTO age_ranges VALUES (0,0,'didn\'t say');
+
+#
+# Table structure for table 'answers'
+#
+CREATE TABLE answers (
+  answer_id int(11) NOT NULL auto_increment,
+  question_id int(11) NOT NULL,
+  answer text NOT NULL,
+  KEY answer_key (answer_id)
+);
+
+#
+# Dumping data for table 'answers'
+#
+
+INSERT INTO answers VALUES (3,1,'Homer');
+INSERT INTO answers VALUES (2,1,'Bart');
+INSERT INTO answers VALUES (1,1,'Lisa');
+INSERT INTO answers VALUES (4,1,'Marge');
+INSERT INTO answers VALUES (5,1,'Maggie');
+INSERT INTO answers VALUES (6,1,'Selma');
+INSERT INTO answers VALUES (7,1,'Patty');
+INSERT INTO answers VALUES (8,1,'Grampa');
+INSERT INTO answers VALUES (9,1,'Santa&#039\;s Little Helper');
+INSERT INTO answers VALUES (10,2,'Red');
+INSERT INTO answers VALUES (11,2,'Green');
+INSERT INTO answers VALUES (12,2,'Blue');
+INSERT INTO answers VALUES (13,2,'Other');
+INSERT INTO answers VALUES (14,3,'Windows98');
+INSERT INTO answers VALUES (15,3,'WindowsNT');
+INSERT INTO answers VALUES (16,3,'Windows2000');
+INSERT INTO answers VALUES (17,3,'WindowsYourMomma');
+INSERT INTO answers VALUES (18,3,'Macintosh');
+INSERT INTO answers VALUES (19,3,'Linux');
+INSERT INTO answers VALUES (20,3,'Amiga');
+INSERT INTO answers VALUES (21,3,'OS/2');
+INSERT INTO answers VALUES (22,3,'Solaris');
+INSERT INTO answers VALUES (23,3,'Other');
+INSERT INTO answers VALUES (24,4,'Al Gore');
+INSERT INTO answers VALUES (25,4,'George W. Bush');
+INSERT INTO answers VALUES (26,4,'Pat Buchanan');
+INSERT INTO answers VALUES (27,4,'Ralph Nader');
+INSERT INTO answers VALUES (28,4,'Linus Torvalds');
+
+#
+# Table structure for table 'blocked_domains'
+#
+CREATE TABLE blocked_domains (
+  domain varchar(30) DEFAULT '' NOT NULL,
+  block_by varchar(10) DEFAULT '' NOT NULL,
+  block_dt datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+  release_dt datetime,
+  notes text,
+  modify_dt timestamp
+);
+
+#
+# Dumping data for table 'blocked_domains'
+#
+
+INSERT INTO blocked_domains VALUES ('website77.com','jay','2000-06-29 17:30:02',NULL,'test for jay\'s domain',20000629173002);
+
+#
+# Table structure for table 'countries'
+#
+CREATE TABLE countries (
+  country varchar(30) DEFAULT '' NOT NULL
+);
+
+#
+# Dumping data for table 'countries'
+#
+
+INSERT INTO countries VALUES ('');
+INSERT INTO countries VALUES ('Afghanistan');
+INSERT INTO countries VALUES ('Albania');
+INSERT INTO countries VALUES ('Algeria');
+INSERT INTO countries VALUES ('Andorra');
+INSERT INTO countries VALUES ('Angola');
+INSERT INTO countries VALUES ('Anguilla');
+INSERT INTO countries VALUES ('Antarctica');
+INSERT INTO countries VALUES ('Antigua & Barbuda');
+INSERT INTO countries VALUES ('Argentina');
+INSERT INTO countries VALUES ('Armenia');
+INSERT INTO countries VALUES ('Aruba');
+INSERT INTO countries VALUES ('Australia');
+INSERT INTO countries VALUES ('Austria');
+INSERT INTO countries VALUES ('Azerbaijan');
+INSERT INTO countries VALUES ('Bahamas');
+INSERT INTO countries VALUES ('Bahrain');
+INSERT INTO countries VALUES ('Bangladesh');
+INSERT INTO countries VALUES ('Barbados');
+INSERT INTO countries VALUES ('Belarus');
+INSERT INTO countries VALUES ('Belgium');
+INSERT INTO countries VALUES ('Belize');
+INSERT INTO countries VALUES ('Benin');
+INSERT INTO countries VALUES ('Bermuda');
+INSERT INTO countries VALUES ('Bhutan');
+INSERT INTO countries VALUES ('Bolivia');
+INSERT INTO countries VALUES ('Bosnia & Herzegovina');
+INSERT INTO countries VALUES ('Botswana');
+INSERT INTO countries VALUES ('Bouvet Island');
+INSERT INTO countries VALUES ('Brazil');
+INSERT INTO countries VALUES ('Britain (UK)');
+INSERT INTO countries VALUES ('British Indian Ocean Territ');
+INSERT INTO countries VALUES ('Brunei');
+INSERT INTO countries VALUES ('Bulgaria');
+INSERT INTO countries VALUES ('Burkina Faso');
+INSERT INTO countries VALUES ('Burundi');
+INSERT INTO countries VALUES ('Cambodia');
+INSERT INTO countries VALUES ('Cameroon');
+INSERT INTO countries VALUES ('Canada');
+INSERT INTO countries VALUES ('Cape Verde');
+INSERT INTO countries VALUES ('Cayman Islands');
+INSERT INTO countries VALUES ('Central African Rep.');
+INSERT INTO countries VALUES ('Chad');
+INSERT INTO countries VALUES ('Chile');
+INSERT INTO countries VALUES ('China');
+INSERT INTO countries VALUES ('Christmas Island');
+INSERT INTO countries VALUES ('Cocos (Keeling) Islands');
+INSERT INTO countries VALUES ('Colombia');
+INSERT INTO countries VALUES ('Comoros');
+INSERT INTO countries VALUES ('Congo (Dem. Rep.)');
+INSERT INTO countries VALUES ('Congo (Rep.)');
+INSERT INTO countries VALUES ('Cook Islands');
+INSERT INTO countries VALUES ('Costa Rica');
+INSERT INTO countries VALUES ('Cote d\'Ivoire');
+INSERT INTO countries VALUES ('Croatia');
+INSERT INTO countries VALUES ('Cuba');
+INSERT INTO countries VALUES ('Cyprus');
+INSERT INTO countries VALUES ('Czech Republic');
+INSERT INTO countries VALUES ('Denmark');
+INSERT INTO countries VALUES ('Djibouti');
+INSERT INTO countries VALUES ('Dominica');
+INSERT INTO countries VALUES ('Dominican Republic');
+INSERT INTO countries VALUES ('East Timor');
+INSERT INTO countries VALUES ('Ecuador');
+INSERT INTO countries VALUES ('Egypt');
+INSERT INTO countries VALUES ('El Salvador');
+INSERT INTO countries VALUES ('Equatorial Guinea');
+INSERT INTO countries VALUES ('Eritrea');
+INSERT INTO countries VALUES ('Estonia');
+INSERT INTO countries VALUES ('Ethiopia');
+INSERT INTO countries VALUES ('Faeroe Islands');
+INSERT INTO countries VALUES ('Falkland Islands');
+INSERT INTO countries VALUES ('Fiji');
+INSERT INTO countries VALUES ('Finland');
+INSERT INTO countries VALUES ('France');
+INSERT INTO countries VALUES ('France, Metropolitan');
+INSERT INTO countries VALUES ('French Guiana');
+INSERT INTO countries VALUES ('French Polynesia');
+INSERT INTO countries VALUES ('French Southern & Antarctic');
+INSERT INTO countries VALUES ('Gabon');
+INSERT INTO countries VALUES ('Gambia');
+INSERT INTO countries VALUES ('Georgia');
+INSERT INTO countries VALUES ('Germany');
+INSERT INTO countries VALUES ('Ghana');
+INSERT INTO countries VALUES ('Gibraltar');
+INSERT INTO countries VALUES ('Greece');
+INSERT INTO countries VALUES ('Greenland');
+INSERT INTO countries VALUES ('Grenada');
+INSERT INTO countries VALUES ('Guadeloupe');
+INSERT INTO countries VALUES ('Guam');
+INSERT INTO countries VALUES ('Guatemala');
+INSERT INTO countries VALUES ('Guinea');
+INSERT INTO countries VALUES ('Guinea-Bissau');
+INSERT INTO countries VALUES ('Guyana');
+INSERT INTO countries VALUES ('Haiti');
+INSERT INTO countries VALUES ('Heard Island & McDonald Isl');
+INSERT INTO countries VALUES ('Honduras');
+INSERT INTO countries VALUES ('Hungary');
+INSERT INTO countries VALUES ('Iceland');
+INSERT INTO countries VALUES ('India');
+INSERT INTO countries VALUES ('Indonesia');
+INSERT INTO countries VALUES ('Iran');
+INSERT INTO countries VALUES ('Iraq');
+INSERT INTO countries VALUES ('Ireland');
+INSERT INTO countries VALUES ('Israel');
+INSERT INTO countries VALUES ('Italy');
+INSERT INTO countries VALUES ('Jamaica');
+INSERT INTO countries VALUES ('Japan');
+INSERT INTO countries VALUES ('Jordan');
+INSERT INTO countries VALUES ('Kazakhstan');
+INSERT INTO countries VALUES ('Kenya');
+INSERT INTO countries VALUES ('Kirgizstan');
+INSERT INTO countries VALUES ('Kiribati');
+INSERT INTO countries VALUES ('Korea (North)');
+INSERT INTO countries VALUES ('Korea (South)');
+INSERT INTO countries VALUES ('Kuwait');
+INSERT INTO countries VALUES ('Laos');
+INSERT INTO countries VALUES ('Latvia');
+INSERT INTO countries VALUES ('Lebanon');
+INSERT INTO countries VALUES ('Lesotho');
+INSERT INTO countries VALUES ('Liberia');
+INSERT INTO countries VALUES ('Libya');
+INSERT INTO countries VALUES ('Liechtenstein');
+INSERT INTO countries VALUES ('Lithuania');
+INSERT INTO countries VALUES ('Luxembourg');
+INSERT INTO countries VALUES ('Macao');
+INSERT INTO countries VALUES ('Macedonia');
+INSERT INTO countries VALUES ('Madagascar');
+INSERT INTO countries VALUES ('Malawi');
+INSERT INTO countries VALUES ('Malaysia');
+INSERT INTO countries VALUES ('Maldives');
+INSERT INTO countries VALUES ('Mali');
+INSERT INTO countries VALUES ('Malta');
+INSERT INTO countries VALUES ('Marshall Islands');
+INSERT INTO countries VALUES ('Martinique');
+INSERT INTO countries VALUES ('Mauritania');
+INSERT INTO countries VALUES ('Mauritius');
+INSERT INTO countries VALUES ('Mayotte');
+INSERT INTO countries VALUES ('Mexico');
+INSERT INTO countries VALUES ('Micronesia');
+INSERT INTO countries VALUES ('Moldova');
+INSERT INTO countries VALUES ('Monaco');
+INSERT INTO countries VALUES ('Mongolia');
+INSERT INTO countries VALUES ('Montserrat');
+INSERT INTO countries VALUES ('Morocco');
+INSERT INTO countries VALUES ('Mozambique');
+INSERT INTO countries VALUES ('Myanmar (Burma)');
+INSERT INTO countries VALUES ('Namibia');
+INSERT INTO countries VALUES ('Nauru');
+INSERT INTO countries VALUES ('Nepal');
+INSERT INTO countries VALUES ('Netherlands');
+INSERT INTO countries VALUES ('Netherlands Antilles');
+INSERT INTO countries VALUES ('New Caledonia');
+INSERT INTO countries VALUES ('New Zealand');
+INSERT INTO countries VALUES ('Nicaragua');
+INSERT INTO countries VALUES ('Niger');
+INSERT INTO countries VALUES ('Nigeria');
+INSERT INTO countries VALUES ('Niue');
+INSERT INTO countries VALUES ('Norfolk Island');
+INSERT INTO countries VALUES ('Northern Mariana Islands');
+INSERT INTO countries VALUES ('Norway');
+INSERT INTO countries VALUES ('Oman');
+INSERT INTO countries VALUES ('Pakistan');
+INSERT INTO countries VALUES ('Palau');
+INSERT INTO countries VALUES ('Palestine');
+INSERT INTO countries VALUES ('Panama');
+INSERT INTO countries VALUES ('Papua New Guinea');
+INSERT INTO countries VALUES ('Paraguay');
+INSERT INTO countries VALUES ('Peru');
+INSERT INTO countries VALUES ('Philippines');
+INSERT INTO countries VALUES ('Pitcairn');
+INSERT INTO countries VALUES ('Poland');
+INSERT INTO countries VALUES ('Portugal');
+INSERT INTO countries VALUES ('Puerto Rico');
+INSERT INTO countries VALUES ('Qatar');
+INSERT INTO countries VALUES ('Reunion');
+INSERT INTO countries VALUES ('Romania');
+INSERT INTO countries VALUES ('Russia');
+INSERT INTO countries VALUES ('Rwanda');
+INSERT INTO countries VALUES ('Samoa (American)');
+INSERT INTO countries VALUES ('Samoa (Western)');
+INSERT INTO countries VALUES ('San Marino');
+INSERT INTO countries VALUES ('Sao Tome & Principe');
+INSERT INTO countries VALUES ('Saudi Arabia');
+INSERT INTO countries VALUES ('Senegal');
+INSERT INTO countries VALUES ('Seychelles');
+INSERT INTO countries VALUES ('Sierra Leone');
+INSERT INTO countries VALUES ('Singapore');
+INSERT INTO countries VALUES ('Slovakia');
+INSERT INTO countries VALUES ('Slovenia');
+INSERT INTO countries VALUES ('Solomon Islands');
+INSERT INTO countries VALUES ('Somalia');
+INSERT INTO countries VALUES ('South Africa');
+INSERT INTO countries VALUES ('South Georgia & the South S');
+INSERT INTO countries VALUES ('Spain');
+INSERT INTO countries VALUES ('Sri Lanka');
+INSERT INTO countries VALUES ('St Helena');
+INSERT INTO countries VALUES ('St Kitts & Nevis');
+INSERT INTO countries VALUES ('St Lucia');
+INSERT INTO countries VALUES ('St Pierre & Miquelon');
+INSERT INTO countries VALUES ('St Vincent');
+INSERT INTO countries VALUES ('Sudan');
+INSERT INTO countries VALUES ('Suriname');
+INSERT INTO countries VALUES ('Svalbard & Jan Mayen');
+INSERT INTO countries VALUES ('Swaziland');
+INSERT INTO countries VALUES ('Sweden');
+INSERT INTO countries VALUES ('Switzerland');
+INSERT INTO countries VALUES ('Syria');
+INSERT INTO countries VALUES ('Taiwan');
+INSERT INTO countries VALUES ('Tajikistan');
+INSERT INTO countries VALUES ('Tanzania');
+INSERT INTO countries VALUES ('Thailand');
+INSERT INTO countries VALUES ('Togo');
+INSERT INTO countries VALUES ('Tokelau');
+INSERT INTO countries VALUES ('Tonga');
+INSERT INTO countries VALUES ('Trinidad & Tobago');
+INSERT INTO countries VALUES ('Tunisia');
+INSERT INTO countries VALUES ('Turkey');
+INSERT INTO countries VALUES ('Turkmenistan');
+INSERT INTO countries VALUES ('Turks & Caicos Is');
+INSERT INTO countries VALUES ('Tuvalu');
+INSERT INTO countries VALUES ('Uganda');
+INSERT INTO countries VALUES ('Ukraine');
+INSERT INTO countries VALUES ('United Arab Emirates');
+INSERT INTO countries VALUES ('USA');
+INSERT INTO countries VALUES ('Uruguay');
+INSERT INTO countries VALUES ('Uzbekistan');
+INSERT INTO countries VALUES ('Vanuatu');
+INSERT INTO countries VALUES ('Vatican City');
+INSERT INTO countries VALUES ('Venezuela');
+INSERT INTO countries VALUES ('Vietnam');
+INSERT INTO countries VALUES ('Virgin Islands (UK)');
+INSERT INTO countries VALUES ('Virgin Islands (US)');
+INSERT INTO countries VALUES ('Wallis & Futuna');
+INSERT INTO countries VALUES ('Western Sahara');
+INSERT INTO countries VALUES ('Yemen');
+INSERT INTO countries VALUES ('Yugoslavia');
+INSERT INTO countries VALUES ('Zambia');
+INSERT INTO countries VALUES ('Zimbabwe');
+
+#
+# Table structure for table 'questions'
+#
+CREATE TABLE questions (
+  question_id int(11) NOT NULL auto_increment,
+  question text NOT NULL,
+  KEY question_key (question_id)
+);
+
+#
+# Dumping data for table 'questions'
+#
+
+INSERT INTO questions VALUES (1,'Who&#039;s your favorite Simpson?');
+INSERT INTO questions VALUES (2,'What is your favorite color?');
+INSERT INTO questions VALUES (3,'What operating system do you use?');
+INSERT INTO questions VALUES (4,'Who do you think should be President?');
+
+#
+# Table structure for table 'responses'
+#
+CREATE TABLE responses (
+  user_id int(11) NOT NULL,
+  answer_id int(11) NOT NULL
+);
+
+#
+# Dumping data for table 'responses'
+#
+
+INSERT INTO responses VALUES (1,10);
+INSERT INTO responses VALUES (1,14);
+INSERT INTO responses VALUES (1,1);
+INSERT INTO responses VALUES (2,10);
+INSERT INTO responses VALUES (2,14);
+INSERT INTO responses VALUES (2,1);
+INSERT INTO responses VALUES (3,11);
+INSERT INTO responses VALUES (3,19);
+INSERT INTO responses VALUES (3,28);
+INSERT INTO responses VALUES (3,2);
+INSERT INTO responses VALUES (4,11);
+INSERT INTO responses VALUES (4,19);
+INSERT INTO responses VALUES (4,28);
+INSERT INTO responses VALUES (4,2);
+INSERT INTO responses VALUES (5,13);
+INSERT INTO responses VALUES (5,23);
+INSERT INTO responses VALUES (5,25);
+INSERT INTO responses VALUES (5,6);
+INSERT INTO responses VALUES (6,10);
+INSERT INTO responses VALUES (6,19);
+INSERT INTO responses VALUES (6,27);
+INSERT INTO responses VALUES (6,3);
+INSERT INTO responses VALUES (7,13);
+INSERT INTO responses VALUES (7,19);
+INSERT INTO responses VALUES (7,28);
+INSERT INTO responses VALUES (7,8);
+INSERT INTO responses VALUES (8,10);
+INSERT INTO responses VALUES (8,14);
+INSERT INTO responses VALUES (8,24);
+INSERT INTO responses VALUES (8,1);
+INSERT INTO responses VALUES (9,2);
+INSERT INTO responses VALUES (9,11);
+INSERT INTO responses VALUES (9,15);
+INSERT INTO responses VALUES (9,25);
+INSERT INTO responses VALUES (10,2);
+INSERT INTO responses VALUES (10,11);
+INSERT INTO responses VALUES (10,14);
+INSERT INTO responses VALUES (10,27);
+INSERT INTO responses VALUES (11,1);
+INSERT INTO responses VALUES (11,10);
+INSERT INTO responses VALUES (11,14);
+INSERT INTO responses VALUES (11,26);
+INSERT INTO responses VALUES (12,8);
+INSERT INTO responses VALUES (12,10);
+INSERT INTO responses VALUES (12,19);
+INSERT INTO responses VALUES (12,27);
+INSERT INTO responses VALUES (13,1);
+INSERT INTO responses VALUES (13,11);
+INSERT INTO responses VALUES (13,27);
+INSERT INTO responses VALUES (14,1);
+INSERT INTO responses VALUES (14,10);
+INSERT INTO responses VALUES (14,19);
+INSERT INTO responses VALUES (14,27);
+INSERT INTO responses VALUES (21,25);
+INSERT INTO responses VALUES (22,2);
+INSERT INTO responses VALUES (22,11);
+INSERT INTO responses VALUES (22,20);
+INSERT INTO responses VALUES (22,25);
+INSERT INTO responses VALUES (23,2);
+INSERT INTO responses VALUES (23,11);
+INSERT INTO responses VALUES (23,20);
+INSERT INTO responses VALUES (23,25);
+
+#
+# Table structure for table 'states'
+#
+CREATE TABLE states (
+  state char(2) DEFAULT '' NOT NULL,
+  statename varchar(30) DEFAULT '' NOT NULL
+);
+
+#
+# Dumping data for table 'states'
+#
+
+INSERT INTO states VALUES ('AL','Alabama');
+INSERT INTO states VALUES ('AK','Alaska');
+INSERT INTO states VALUES ('AS','American Samoa');
+INSERT INTO states VALUES ('AZ','Arizona');
+INSERT INTO states VALUES ('AR','Arkansas');
+INSERT INTO states VALUES ('CA','California');
+INSERT INTO states VALUES ('CO','Colorado');
+INSERT INTO states VALUES ('CT','Connecticut');
+INSERT INTO states VALUES ('DE','Delaware');
+INSERT INTO states VALUES ('DC','District Of Columbia');
+INSERT INTO states VALUES ('FM','Federated States Of Micronesia');
+INSERT INTO states VALUES ('FL','Florida');
+INSERT INTO states VALUES ('GA','Georgia');
+INSERT INTO states VALUES ('GU','Guam');
+INSERT INTO states VALUES ('HI','Hawaii');
+INSERT INTO states VALUES ('ID','Idaho');
+INSERT INTO states VALUES ('IL','Illinois');
+INSERT INTO states VALUES ('IN','Indiana');
+INSERT INTO states VALUES ('IA','Iowa');
+INSERT INTO states VALUES ('KS','Kansas');
+INSERT INTO states VALUES ('KY','Kentucky');
+INSERT INTO states VALUES ('LA','Louisiana');
+INSERT INTO states VALUES ('ME','Maine');
+INSERT INTO states VALUES ('MH','Marshall Islands');
+INSERT INTO states VALUES ('MD','Maryland');
+INSERT INTO states VALUES ('MA','Massachusetts');
+INSERT INTO states VALUES ('MI','Michigan');
+INSERT INTO states VALUES ('MN','Minnesota');
+INSERT INTO states VALUES ('MS','Mississippi');
+INSERT INTO states VALUES ('MO','Missouri');
+INSERT INTO states VALUES ('MT','Montana');
+INSERT INTO states VALUES ('NE','Nebraska');
+INSERT INTO states VALUES ('NV','Nevada');
+INSERT INTO states VALUES ('NH','New Hampshire');
+INSERT INTO states VALUES ('NJ','New Jersey');
+INSERT INTO states VALUES ('NM','New Mexico');
+INSERT INTO states VALUES ('NY','New York');
+INSERT INTO states VALUES ('NC','North Carolina');
+INSERT INTO states VALUES ('ND','North Dakota');
+INSERT INTO states VALUES ('MP','Northern Mariana Islands');
+INSERT INTO states VALUES ('OH','Ohio');
+INSERT INTO states VALUES ('OK','Oklahoma');
+INSERT INTO states VALUES ('OR','Oregon');
+INSERT INTO states VALUES ('PW','Palau');
+INSERT INTO states VALUES ('PA','Pennsylvania');
+INSERT INTO states VALUES ('PR','Puerto Rico');
+INSERT INTO states VALUES ('RI','Rhode Island');
+INSERT INTO states VALUES ('SC','South Carolina');
+INSERT INTO states VALUES ('SD','South Dakota');
+INSERT INTO states VALUES ('TN','Tennessee');
+INSERT INTO states VALUES ('TX','Texas');
+INSERT INTO states VALUES ('UT','Utah');
+INSERT INTO states VALUES ('VT','Vermont');
+INSERT INTO states VALUES ('VI','Virgin Islands');
+INSERT INTO states VALUES ('VA','Virginia');
+INSERT INTO states VALUES ('WA','Washington');
+INSERT INTO states VALUES ('WV','West Virginia');
+INSERT INTO states VALUES ('WI','Wisconsin');
+INSERT INTO states VALUES ('WY','Wyoming');
+INSERT INTO states VALUES ('AE','Armed Forces Africa');
+INSERT INTO states VALUES ('AA','Armed Forces Americas');
+INSERT INTO states VALUES ('AE','Armed Forces Canada');
+INSERT INTO states VALUES ('AE','Armed Forces Europe');
+INSERT INTO states VALUES ('AE','Armed Forces Middle East');
+INSERT INTO states VALUES ('AP','Armed Forces Pacific');
+
+#
+# Table structure for table 'survey_admin'
+#
+CREATE TABLE survey_admin (
+  username varchar(50) DEFAULT '' NOT NULL,
+  password varchar(255) DEFAULT '' NOT NULL
+);
+
+#
+# Dumping data for table 'survey_admin'
+#
+
+INSERT INTO survey_admin VALUES ('jay','7b4e9c6e28843bff');
+INSERT INTO survey_admin VALUES ('reader',password('reader'));
+
+#
+# Table structure for table 'users'
+#
+CREATE TABLE users (
+  user_id int(11) NOT NULL auto_increment,
+  name varchar(50),
+  email varchar(50),
+  country varchar(20),
+  state char(2),
+  age int(11),
+  remote_addr varchar(15),
+  remote_host varchar(80),
+  create_dt timestamp,
+  KEY user_key (user_id)
+);
+
+#
+# Dumping data for table 'users'
+#
+
+INSERT INTO users VALUES (1,'joe blow','joe@blow.com','USA','CA',18,'216.15.121.8','dnai-216-15-121-8.cust.dnai.com',20000528193751);
+INSERT INTO users VALUES (2,'joe blow','complete@different.guy','USA','CA',18,'216.15.121.8','dnai-216-15-121-8.cust.dnai.com',20000528193751);
+INSERT INTO users VALUES (3,'fred programmer','fred@fred.com','France','',42,'216.15.121.8','dnai-216-15-121-8.cust.dnai.com',20000528193751);
+INSERT INTO users VALUES (4,'fred programmer','joe@fred.com','France','',0,'216.15.121.8','dnai-216-15-121-8.cust.dnai.com',20000528193751);
+INSERT INTO users VALUES (5,'jacques blocque','frenchy@eh.com','Canada','',24,'216.15.121.8','dnai-216-15-121-8.cust.dnai.com',20000604193751);
+INSERT INTO users VALUES (6,'fred flinstone','fred@bedrock.com','Finland','',41,'216.15.121.57','dnai-216-15-121-57.cust.dnai.com',20000604193751);
+INSERT INTO users VALUES (7,'a linux user','none of your business','','',0,'216.240.32.47','server0.madfish.com',20000604193751);
+INSERT INTO users VALUES (8,'','','','',0,'216.240.32.47','server0.madfish.com',20000604193751);
+INSERT INTO users VALUES (9,'Bob Fatcat','bob@yourmoney.com','USA','NY',52,'216.15.121.57','dnai-216-15-121-57.cust.dnai.com',20000604200810);
+INSERT INTO users VALUES (10,'Me','brad@madfish.com','USA','CA',41,'216.15.121.1','dnai-216-15-121-1.cust.dnai.com',20000604221856);
+INSERT INTO users VALUES (11,'strom thurmond','strom@nambla.org','USA','SC',100,'216.15.121.36','dnai-216-15-121-36.cust.dnai.com',20000604235113);
+INSERT INTO users VALUES (12,'fred pinko','fred@pinko.org','USA','NY',83,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20000708213900);
+INSERT INTO users VALUES (13,'E.J.Dionne','blowhard@wpost.com','USA','DC',102,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001104180119);
+INSERT INTO users VALUES (14,'me me me','brad@madfish.com','USA','CA',10,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001104211446);
+INSERT INTO users VALUES (15,'fred','fred','Faeroe Islands','FM',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015108);
+INSERT INTO users VALUES (16,'bla','boo','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015142);
+INSERT INTO users VALUES (17,'bla','boo','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015337);
+INSERT INTO users VALUES (18,'bla','boo','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015428);
+INSERT INTO users VALUES (19,'bla','boo','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015441);
+INSERT INTO users VALUES (20,'bla','boo','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015452);
+INSERT INTO users VALUES (21,'a','a','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015514);
+INSERT INTO users VALUES (22,'','','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015535);
+INSERT INTO users VALUES (23,'','','','',0,'216.15.61.38','dnai-216-15-61-38.cust.dnai.com',20001105015747);
+
+#
+# Table structure for table 'winners'
+#
+CREATE TABLE winners (
+  weekdate datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+  user_id int(11) NOT NULL,
+  claim_code char(8) DEFAULT '' NOT NULL,
+  notify_dt datetime,
+  claim_dt datetime,
+  confirm_dt datetime,
+  PRIMARY KEY (weekdate),
+  UNIQUE winners_claim (claim_code)
+);
+
+#
+# Dumping data for table 'winners'
+#
+
+INSERT INTO winners VALUES ('2000-10-29 00:00:00',14,'7b2f41b6','2000-11-04 22:28:25','2000-11-05 00:08:52',NULL);
+

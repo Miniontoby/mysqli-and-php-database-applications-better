@@ -1,0 +1,19 @@
+
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists style_substyle_map
+;
+create table style_substyle_map
+(
+	style_id	integer not null,
+	substyle_id	integer not null,
+	price		decimal(10,2) null,
+	description	text null,
+	image_src	varchar(255) null
+, key map_style_key (style_id)
+, key map_substyle_key (substyle_id)
+)
+;
+EOF
+

@@ -1,0 +1,11 @@
+drop table if exists calls
+;
+create table calls
+(
+	username	varchar(20) not null,
+	problem_id	int,
+	entry_dt	datetime
+, primary key calls_key (username)
+)
+;
+

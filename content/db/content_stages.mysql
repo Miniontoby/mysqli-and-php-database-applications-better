@@ -1,0 +1,14 @@
+mysql -u nobody <<EOF
+use netsloth;
+
+drop table if exists content_stages
+;
+create table content_stages
+(
+	stage_id	integer not null auto_increment,
+	stage		varchar(20) not null,
+	stage_dsc	text null
+, primary key stage_key (stage_id)
+)
+;
+EOF

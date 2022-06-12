@@ -1,0 +1,14 @@
+mysql -u nobody <<EOF
+use netsloth;
+
+drop table if exists story_author_map
+;
+create table story_author_map
+(
+	story_id	integer not null,
+	author_id	integer not null
+, primary key story_author_map_key (story_id)
+, key author_story_map_key (author_id)
+)
+;
+EOF

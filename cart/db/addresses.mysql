@@ -1,0 +1,20 @@
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists addresses
+;
+create table addresses
+(
+	address_id	integer not null auto_increment
+	, user_id	integer not null
+	, address	varchar(40)
+	, address2	varchar(40)
+	, city		varchar(40)
+	, state		varchar(2)
+	, zip		varchar(10)
+	, phone		varchar(20)
+, primary key address_key (address_id)
+, key address_user_key (user_id)
+)
+;
+EOF

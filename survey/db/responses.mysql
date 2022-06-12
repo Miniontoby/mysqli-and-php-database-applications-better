@@ -1,0 +1,14 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists responses
+;
+create table responses
+(
+	user_id		integer not null,
+	answer_id	integer not null
+)
+;
+
+

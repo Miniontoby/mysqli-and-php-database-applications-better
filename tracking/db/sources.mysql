@@ -1,0 +1,17 @@
+drop table if exists sources
+;
+create table sources
+(
+	source_id	tinyint not null auto_increment,
+	source		varchar(10) not null
+, primary key source_key (source_id)
+)
+;
+
+insert into sources (source) values ('web');
+insert into sources (source) values ('email');
+insert into sources (source) values ('phone');
+insert into sources (source) values ('in-store');
+insert into sources (source) values ('staff');
+insert into sources (source) values ('program');
+

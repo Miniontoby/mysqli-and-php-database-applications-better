@@ -1,0 +1,52 @@
+# MySQL dump 6.8
+#
+# Host: localhost    Database: guestbook2k
+#--------------------------------------------------------
+# Server version	3.22.30
+
+#
+# Table structure for table 'guestbook'
+#
+CREATE TABLE guestbook (
+  entry_id int(11) NOT NULL auto_increment,
+  name varchar(40),
+  location varchar(40),
+  email varchar(40),
+  url varchar(40),
+  comments text,
+  created timestamp,
+  remote_addr varchar(20),
+  KEY guestbook_key (entry_id)
+);
+
+#
+# Dumping data for table 'guestbook'
+#
+
+INSERT INTO guestbook VALUES (3,'george','here','hi','bla','me again!',20000521210546,'216.15.61.38');
+INSERT INTO guestbook VALUES (6,'mom','home','what?','','',20000521215007,'216.15.61.38');
+INSERT INTO guestbook VALUES (7,'fred mertz','','','','',20000521222729,'');
+INSERT INTO guestbook VALUES (8,'joe blow','kokomo','joe@blow.com','http://www.joeblow.com','like, yo, this sucks',20000521231048,NULL);
+INSERT INTO guestbook VALUES (4,'fred','here','hi','bla','it\'s not me anymore, dammit',20000521213640,'216.15.61.38');
+INSERT INTO guestbook VALUES (9,'joe blow','kokomo','joe@blow.com','http://www.joeblow.com','like, yo, this sucks',20000521231048,NULL);
+INSERT INTO guestbook VALUES (22,'Joseph Blowseph','my desk','no','no','nono noono',20000607162056,'');
+INSERT INTO guestbook VALUES (12,'Fred Flintstone','Bedrock','fred@bedrock.com','freddie.org','I am wondering how you do it, yo.\r\nwhat does it mean?\r\ni don\\\'t know.\r\nactually i\\\'m just rying to take up space here and stuff. hmm. \\\"The optional second argument result_type in mysqli_fetch_array() is a constant\r\n                     and can take the following values: MYSQLI_ASSOC, MYSQLI_NUM, and\r\n                     MYSQLI_BOTH. (This feature was added in PHP 3.0.7)\\\"',20000521231048,NULL);
+INSERT INTO guestbook VALUES (13,'Fred Flintstone','Bedrock','fred@bedrock.com','freddie.org','I am wondering how you do it, yo.\r\nwhat does it mean?\r\ni don\'t know.\r\nactually i\'m just rying to take up space here and stuff. hmm. \"The optional second argument result_type in mysqli_fetch_array() is a constant\r\n                     and can take the following values: MYSQLI_ASSOC, MYSQLI_NUM, and\r\n                     MYSQLI_BOTH. (This feature was added in PHP 3.0.7)\"',20000521231048,NULL);
+INSERT INTO guestbook VALUES (21,'3l337 h4x0r','basement','none','no',' hahahah!',20000521233307,'');
+INSERT INTO guestbook VALUES (23,'Joseph Blowseph','here','no','no','nononoo',20000607162309,'');
+INSERT INTO guestbook VALUES (24,'joseph blowseph','my desk','bla@bla.bla','bla.com','bla bla',20000607181255,'');
+
+#
+# Table structure for table 'guestbook_admin'
+#
+CREATE TABLE guestbook_admin (
+  username varchar(50) DEFAULT '' NOT NULL,
+  password varchar(255) DEFAULT '' NOT NULL
+);
+
+#
+# Dumping data for table 'guestbook_admin'
+#
+
+INSERT INTO guestbook_admin VALUES ('jay','7b4e9c6e28843bff');
+INSERT INTO guestbook_admin VALUES ('reader',password('reader'));

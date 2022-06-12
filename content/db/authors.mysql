@@ -1,0 +1,15 @@
+mysql -u nobody <<EOF
+use netsloth;
+
+drop table if exists authors
+;
+create table authors
+(
+	author_id	integer not null auto_increment,
+	author		varchar(50) null,
+	email		varchar(255) null,
+	bio		text null
+, primary key author_key (author_id)
+)
+;
+EOF

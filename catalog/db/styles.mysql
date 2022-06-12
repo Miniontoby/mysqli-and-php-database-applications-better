@@ -1,0 +1,20 @@
+
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists styles
+;
+create table styles
+(
+	style_id	integer not null auto_increment,
+	product_id	integer not null,
+	style		varchar(255) not null,
+	description	text null,
+	price		decimal(10,2) null,
+	image_src	varchar(255) null
+, primary key style_key (style_id)
+, key style_product_key (product_id)
+)
+;
+
+EOF

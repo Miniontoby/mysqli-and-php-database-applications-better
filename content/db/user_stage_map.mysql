@@ -1,0 +1,14 @@
+mysql -u nobody <<EOF
+use netsloth;
+
+drop table if exists user_stage_map
+;
+create table user_stage_map
+(
+	user_id		integer not null,
+	stage_id	integer not null
+, primary key user_stage_map_key (user_id,stage_id)
+, key stage_user_map_key (stage_id)
+)
+;
+EOF

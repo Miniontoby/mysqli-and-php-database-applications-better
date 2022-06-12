@@ -1,0 +1,14 @@
+
+mysql -u pi -p <<EOF
+use guestbook2k;
+
+drop table if exists guestbook_admin
+;
+create table guestbook_admin
+(
+	username	varchar(50) not null,
+	password	varchar(255) not null
+)
+;
+
+EOF

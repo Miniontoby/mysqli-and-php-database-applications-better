@@ -1,0 +1,24 @@
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists orders
+;
+create table orders
+(
+	order_id	integer not null auto_increment
+	, user_id	integer not null
+	, address_id	integer not null
+	, status_id	tinyint not null
+	, total_price	decimal(10,2) default 0 not null
+	, shipping_id	tinyint not null
+	, ship_cost	decimal(10,2) default 0 not null	
+	, cc_number	varchar(30) not null
+	, cc_exp_yr	integer not null
+	, cc_exp_mon	tinyint not null
+	, cc_type_code	char(3) not null
+	, create_dt	timestamp
+, primary key order_key (order_id)
+, key order_user_key (user_id)
+)
+;
+EOF

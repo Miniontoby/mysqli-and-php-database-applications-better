@@ -1,0 +1,22 @@
+
+mysql -u nobody <<EOF
+use guestbook2k;
+
+drop table if exists guestbook
+;
+create table guestbook
+(
+	entry_id	integer not null auto_increment,
+	name		varchar(40) null,
+	location	varchar(40) null,
+	email		varchar(40) not null,
+	url		varchar(40) null,
+	comments	text null,
+	created		timestamp,
+	remote_addr	varchar(20) null
+, primary key guestbook_key (entry_id)
+, key guestbook_email (email)
+)
+;
+
+EOF

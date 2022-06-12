@@ -1,0 +1,15 @@
+drop table if exists history
+;
+create table history
+(
+	entry_id	integer not null auto_increment,
+	problem_id	integer not null,
+	entry_type_id	tinyint not null,
+	entered_by	varchar(20) null,
+	source_id	tinyint not null,
+	entry_dt	timestamp,
+	notes		text
+, primary key history_key (entry_id)
+, key history_problem_id (problem_id)
+)
+;

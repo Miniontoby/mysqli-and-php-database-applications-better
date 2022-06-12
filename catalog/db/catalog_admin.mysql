@@ -1,0 +1,14 @@
+
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists catalog_admin
+;
+create table catalog_admin
+(
+	username	varchar(50) not null,
+	password	varchar(255) not null
+)
+;
+EOF
+

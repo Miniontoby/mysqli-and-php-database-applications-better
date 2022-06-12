@@ -1,0 +1,19 @@
+mysql -u nobody <<EOF
+use catalog;
+
+drop table if exists items
+;
+create table items
+(
+	order_id	integer not null 
+	, item_id	tinyint not null 
+	, product_id	integer not null 
+	, style_id	integer null 
+	, substyle_id	integer null 
+	, quantity	integer not null
+	, price		decimal(10,2) not null
+	, total_price	decimal(10,2) not null
+, primary key item_key (order_id,item_id)
+)
+;
+EOF

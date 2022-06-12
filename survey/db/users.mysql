@@ -1,0 +1,22 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists users
+;
+create table users
+(
+	user_id	integer not null auto_increment,
+	name	varchar(50) null,
+	email	varchar(50) null,
+	country	varchar(20) null,
+	state	char(2) null,
+	age	integer null,
+	remote_addr	varchar(15) null,
+	remote_host	varchar(80) null,
+	create_dt	timestamp
+, key user_key (user_id)
+)
+;
+
+

@@ -1,0 +1,14 @@
+
+mysql -u nobody <<EOF
+use survey;
+
+drop table if exists survey_admin
+;
+create table survey_admin
+(
+	username	varchar(50) not null,
+	password	varchar(255) not null
+)
+;
+
+

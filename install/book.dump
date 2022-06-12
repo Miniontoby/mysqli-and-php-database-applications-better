@@ -1,0 +1,37 @@
+# MySQL dump 6.8
+#
+# Host: localhost    Database: book
+#--------------------------------------------------------
+# Server version	3.22.30
+
+#
+# Table structure for table 'guestbook'
+#
+CREATE TABLE guestbook (
+  name varchar(40),
+  location varchar(40),
+  email varchar(40),
+  url varchar(40),
+  comments text
+);
+
+#
+# Dumping data for table 'guestbook'
+#
+
+INSERT INTO guestbook VALUES ('joe blow','kokomo','joe@blow.com','http://www.joeblow.com','like, yo, this sucks');
+INSERT INTO guestbook VALUES ('joe blow','kokomo','joe@blow.com','http://www.joeblow.com','like, yo, this sucks');
+INSERT INTO guestbook VALUES ('joe blow','kokomo','joe@blow.com','http://www.joeblow.com','like, yo, this sucks');
+INSERT INTO guestbook VALUES ('joe blow',NULL,NULL,NULL,NULL);
+INSERT INTO guestbook VALUES ('Fred Flintstone','Bedrock','fred@bedrock.com','freddie.org','I am wondering how you do it, yo.\r\nwhat does it mean?\r\ni don\\\'t know.\r\nactually i\\\'m just rying to take up space here and stuff. hmm. \\\"The optional second argument result_type in mysqli_fetch_array() is a constant\r\n                     and can take the following values: MYSQLI_ASSOC, MYSQLI_NUM, and\r\n                     MYSQLI_BOTH. (This feature was added in PHP 3.0.7)\\\"');
+INSERT INTO guestbook VALUES ('Fred Flintstone','Bedrock','fred@bedrock.com','freddie.org','I am wondering how you do it, yo.\r\nwhat does it mean?\r\ni don\'t know.\r\nactually i\'m just rying to take up space here and stuff. hmm. \"The optional second argument result_type in mysqli_fetch_array() is a constant\r\n                     and can take the following values: MYSQLI_ASSOC, MYSQLI_NUM, and\r\n                     MYSQLI_BOTH. (This feature was added in PHP 3.0.7)\"');
+INSERT INTO guestbook VALUES ('','','','','<i>ha ha ha');
+INSERT INTO guestbook VALUES ('','','','','<i>ha ha ha<blink>blnk');
+INSERT INTO guestbook VALUES ('','','','','<i>ha ha ha<blink>blnk<script>alert(\"boo!\").</script>');
+INSERT INTO guestbook VALUES ('','','','','<i>ha ha ha<blink>blnk<script>alert(\"boo!\");</script>');
+INSERT INTO guestbook VALUES ('me','you','here','there','this is <font size=6>rad!!!!');
+INSERT INTO guestbook VALUES ('joe','home','no','no','bite me');
+INSERT INTO guestbook VALUES ('your mom','hell','none','none','bite me again');
+INSERT INTO guestbook VALUES ('Brittney fan','','','','<img src=http://www.britney-spears.fsnet.co.uk/britney4.jpg>');
+INSERT INTO guestbook VALUES ('Jay Greenspan','San Francisco','jgreen_1@yahoo.com','http://www.phpmysqlbook.com','Love it.');
+
