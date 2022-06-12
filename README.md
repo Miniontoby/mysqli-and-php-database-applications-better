@@ -22,4 +22,4 @@ For password protected things, use username 'reader' with password 'reader'.
 
 # Extra
 
-Checkout the other repo to see the original remake [[https://edugit.org/Miniontoby/mysqli-database-applications]]
+Checkout the other repo to see the original remake https://edugit.org/Miniontoby/mysqli-database-applications
